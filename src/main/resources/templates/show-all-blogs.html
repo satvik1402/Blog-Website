@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Design For Life | Blog</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header Styles */
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 60px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      opacity: 0.3;
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar .nav-link {
+      color: #333 !important;
+      font-weight: 500;
+      margin: 0 10px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .navbar .nav-link:hover {
+      color: #667eea !important;
+      transform: translateY(-2px);
+    }
+
+    .navbar .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 50%;
+      background: #667eea;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    .navbar .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .logo {
+      font-size: 3.5rem;
+      font-weight: 300;
+      letter-spacing: 8px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      opacity: 0.9;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                  url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .hero-content {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 60px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Blog Section */
+    .blog-section {
+      padding: 80px 0;
+      background: #fff;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 300;
+      text-align: center;
+      margin-bottom: 60px;
+      color: #333;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    /* Updated Blog Card Styles */
+    .blog-card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      margin-bottom: 40px;
+      position: relative;
+      display: flex;
+      height: 280px;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .blog-image-container {
+      flex: 0 0 300px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blog-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .blog-card:hover .blog-image {
+      transform: scale(1.05);
+    }
+
+    .blog-content {
+      flex: 1;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .blog-main-content {
+      flex: 1;
+    }
+
+    .blog-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #333;
+      line-height: 1.3;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .blog-excerpt {
+      color: #666;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    .blog-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+      font-size: 0.85rem;
+      color: #999;
+      margin-top: 20px;
+    }
+
+    .blog-author-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 0.8rem;
+    }
+
+    .author-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .author-name {
+      font-weight: 600;
+      color: #333;
+      font-size: 0.9rem;
+    }
+
+    .blog-date {
+      color: #999;
+      font-size: 0.8rem;
+    }
+
+    .blog-stats {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #999;
+      font-size: 0.85rem;
+    }
+
+    .like-btn {
+      background: none;
+      border: none;
+      color: #e74c3c;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.85rem;
+    }
+
+    .like-btn:hover {
+      transform: scale(1.1);
+      color: #c0392b;
+    }
+
+    /* No blogs message */
+    .no-blogs {
+      text-align: center;
+      padding: 80px 20px;
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .blog-card {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .blog-image-container {
+        flex: none;
+        height: 200px;
+      }
+
+      .blog-meta {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+      }
+
+      .blog-stats {
+        align-self: flex-end;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .logo {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+      }
+      
+      .hero-content {
+        padding: 40px 30px;
+      }
+      
+      .blog-content {
+        padding: 25px;
+      }
+      
+      .blog-title {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* Animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .blog-card {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .blog-card:nth-child(2) { animation-delay: 0.1s; }
+    .blog-card:nth-child(3) { animation-delay: 0.2s; }
+    .blog-card:nth-child(4) { animation-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#" style="color: #333; font-weight: 600;">
+      <i class="fas fa-home" style="margin-right: 8px;"></i>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="#">HOME</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">BLOG</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">PODCAST</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">ABOUT</a></li>
+      </ul>
+      <div class="d-flex gap-3">
+        <i class="fab fa-instagram" style="color: #333; cursor: pointer;"></i>
+        <i class="fab fa-pinterest" style="color: #333; cursor: pointer;"></i>
+        <i class="fas fa-search" style="color: #333; cursor: pointer;"></i>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<div class="hero-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="hero-content text-center">
+          <div class="logo">DESIGN FOR LIFE</div>
+          <div class="tagline">Creating Beautiful Spaces & Meaningful Experiences</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Blog Section -->
+<div class="blog-section">
+  <div class="container">
+    <h2 class="section-title">Latest Stories</h2>
+
+    <div th:if="${#lists.isEmpty(blogList)}" class="no-blogs">
+      <i class="fas fa-pen-fancy" style="font-size: 3rem; margin-bottom: 20px; color: #ddd;"></i>
+      <p>No blog entries found. Check back soon for inspiring content!</p>
+    </div>
+
+    <div class="row" th:each="blog : ${blogList}">
+      <div class="col-12">
+        <article class="blog-card">
+          <div class="blog-image-container">
+            <img th:src="${blog.imagePath != null ? blog.imagePath : '/default-blog.png'}" class="blog-image" alt="Blog Image" />
+          </div>
+          
+          <div class="blog-content">
+            <div class="blog-main-content">
+              <h3 class="blog-title" th:text="${blog.title}">PLAYING WITH PATTERNS</h3>
+              <p class="blog-excerpt" th:text="${#strings.abbreviate(blog.content, 120)}">
+                Create a blog post subtitle that summarizes your post in a few short, punchy sentences and entices your audience to continue reading....
+              </p>
+            </div>
+            
+            <div class="blog-meta">
+              <div class="blog-author-info">
+                <div class="author-avatar">
+                  <!-- Static value, can be replaced with th:text="${blog.author.initials}" or th:text="${#strings.substring(blog.author.name, 0, 1)}" -->
+                  A
+                </div>
+                <div class="author-details">
+                  <div class="author-name" th:text="${usernames[blog.user.userId]}">Author Name</div>
+
+
+                  <div class="blog-date" th:text="${#dates.format(blog.createdDate, 'MMM dd, yyyy HH:mm')}">
+                    <!-- fallback text -->
+                  </div>
+                </div>
+              </div>
+              
+              <div class="blog-stats">
+                <div class="stat-item">
+                  <i class="far fa-eye"></i>
+                  <!-- Static value, can be replaced with th:text="${blog.viewCount}" -->
+                  <span>0 views</span>
+                </div>
+                <div class="stat-item">
+                  <i class="far fa-comment"></i>
+                  <span th:text="${blogComments != null && blogComments[blog.blogId] != null ? blogComments[blog.blogId].size() : 0}">0</span> comments
+                </div>
+                <!-- All Comments Preview -->
+                <div th:if="${blogComments != null && blogComments[blog.blogId] != null && !#lists.isEmpty(blogComments[blog.blogId])}" class="comments-preview mb-2" style="background: #f7f7fa; border-radius: 7px; padding: 8px 14px 5px 14px; margin-top: 8px;">
+                  <div style="font-size:0.97em; color:#666; font-weight:600; margin-bottom:2px;">All Comments:</div>
+                  <ul style="list-style:none; padding-left:0; margin-bottom:0;" class="comments-list">
+                    <li th:each="comment : ${blogComments[blog.blogId]}" style="padding: 2px 0 2px 0; border-bottom: 1px solid #ececec; margin-bottom: 3px;">
+                      <span style="color:#4b4b6d; font-weight:500; font-size:0.98em;" th:text="${comment.user != null ? comment.user.username : 'Anonymous'}">User</span>
+                      <span style="color:#888; font-size:0.96em;">:</span>
+                      <span style="color:#222; font-size:0.98em;" th:text="${comment.comment}"></span>
+                    </li>
+                  </ul>
+                </div>
+                <!-- Quick Comment Form -->
+                <form th:action="@{'/user/home-page/add-comment/' + ${blog.blogId}}" method="post" th:if="${currentUserId != null}" style="margin-top:8px;" class="comment-form">
+                  <input type="hidden" name="userId" th:value="${currentUserId}" />
+                  <input type="hidden" name="fromAllBlogs" value="true" />
+                  <div class="mb-2">
+                    <textarea class="form-control" name="comment" rows="1" placeholder="Add a comment..." required style="font-size:0.95em;"></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">Comment</button>
+                </form>
+                <div th:if="${currentUserId == null}" class="text-muted mt-1">
+                  <small>Please <a href="/login">login</a> to comment.</small>
+                </div>
+                <form th:action="@{'/user/home-page/like-blog/' + ${blog.blogId}}" method="post" style="display:inline;" class="like-form">
+  <form th:action="@{'/user/home-page/like-blog/' + ${blog.blogId}}" method="post" class="like-form" style="display:inline;">
+    <button class="like-btn" type="submit" th:attr="data-action=@{'/user/home-page/like-blog/' + ${blog.blogId}}" style="background:none; border:none; color:#c0392b;">
+      <i th:classappend="${userLiked[blog.blogId]} ? 'fas fa-heart' : 'far fa-heart'" style="color: #c0392b;"></i>
+      <span class="like-count" th:text="${blogLikes[blog.blogId]}">0</span>
+    </button>
+  </form>
+</form>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/blog-actions.js"></script>
+</body>
+</html>
